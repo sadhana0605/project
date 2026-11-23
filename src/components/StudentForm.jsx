@@ -12,7 +12,7 @@ function StudentForm({ formData, isEditing, error, onChange, onSubmit, onCancel 
           <input
             type="text"
             name="name"
-            placeholder="e.g. Rahul Verma"
+            placeholder="name"
             value={formData.name}
             onChange={onChange}
             required
@@ -24,7 +24,7 @@ function StudentForm({ formData, isEditing, error, onChange, onSubmit, onCancel 
           <input
             type="email"
             name="email"
-            placeholder="e.g. rahul@example.com"
+            placeholder="email"
             value={formData.email}
             onChange={onChange}
             required
@@ -42,7 +42,7 @@ function StudentForm({ formData, isEditing, error, onChange, onSubmit, onCancel 
           </select>
         </label>
 
-        {}
+        {/* Show the error message only when there is one */}
         {error && <p className="form-error">{error}</p>}
 
         <div className="form-buttons">

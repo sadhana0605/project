@@ -19,7 +19,7 @@ function StudentList({ students, editId, onEdit, onDelete }) {
               </tr>
             </thead>
             <tbody>
-              {/* map() turns every student in the list into one table row */}
+              
               {students.map((student, index) => (
                 <tr key={student.id} className={student.id === editId ? 'editing' : ''}>
                   <td>{index + 1}</td>

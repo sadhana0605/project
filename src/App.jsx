@@ -1,3 +1,6 @@
+
+
+
 import { useState, useEffect } from 'react'
 import StudentForm from './components/StudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
@@ -5,7 +8,7 @@ import './App.css'
 
 const sampleStudents = [
   { id: 'sample-1', name: 'Aarav Sharma', email: 'aarav@example.com', course: 'React' },
-  { id: 'sample-2', name: 'Priya Patel', email: 'priya@example.com', course: 'JavaScript' },
+ 
 ]
 
 const emptyForm = { name: '', email: '', course: 'React' }
@@ -26,6 +29,10 @@ function App() {
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
 
+  // NEW  State 
+  const [search, setSearch] = useState('')
+  const [courseFilter, setCourseFilter] = useState('All')
+
 
   useEffect(() => {
     localStorage.setItem('students', JSON.stringify(students))
@@ -37,7 +44,7 @@ function App() {
   }
 
   function handleSubmit(event) {
-    event.preventDefault() 
+    event.preventDefault() // stop the page from reloading
 
     const name = formData.name.trim()
     const email = formData.email.trim()
@@ -48,21 +55,26 @@ function App() {
     }
 
     if (editId === null) {
-      
+      // ---------- CREATE ----------
+      // Make a new student and add it to the end of the list.
+      // crypto.randomUUID() gives every student a unique id.
       const newStudent = {
         id: crypto.randomUUID(),
         name,
         email,
         course: formData.course,
       }
+
       setStudents([...students, newStudent])
     } else {
-      
+      // ---------- UPDATE ----------
+      // Go through the list and replace only the student we are editing.
       const updatedList = students.map((student) =>
         student.id === editId
           ? { ...student, name, email, course: formData.course }
           : student,
       )
+
       setStudents(updatedList)
     }
 
@@ -70,24 +82,14 @@ function App() {
   }
 
   function handleEdit(student) {
-  setEditId(student.id)
+    setEditId(student.id)
+    setFormData({ name: student.name, email: student.email, course: student.course })
+    setError('')
+  }
 
-  setFormData({
-    name: student.name,
-    email: student.email,
-    course: student.course,
-  })
-
-  setError('')
-
-  window.history.pushState(
-    {},
-    '',
-    `?id=${student.id}`
-  )
-}
-
- function handleDelete(id) {
+  // ---------- DELETE ----------
+  // Keep every student except the one with this id.
+  function handleDelete(id) {
     const confirmed = window.confirm('Are you sure you want to delete this student?')
     if (!confirmed) return
 
@@ -102,6 +104,21 @@ function App() {
     setError('')
   }
 
+  //  NEW: Filter
+
+  const filteredStudents = students.filter((student) => {
+    const matchesSearch =
+      student.name.toLowerCase().includes(search.toLowerCase()) ||
+      student.email.toLowerCase().includes(search.toLowerCase())
+
+    const matchesCourse =
+      courseFilter === 'All' || student.course === courseFilter
+
+    return matchesSearch && matchesCourse
+  })
+
+  // ---------- READ ----------
+  // StudentList receives the students and shows them on the page.
   return (
     <div className="app">
       <header className="app-header">
@@ -118,8 +135,31 @@ function App() {
         onCancel={resetForm}
       />
 
+      {/* NEW: Search and Course Filter */}
+
+
+      <div className="filters">
+        <input
+          type="text"
+          placeholder="Search by name or email"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+
+        <select
+          value={courseFilter}
+          onChange={(event) => setCourseFilter(event.target.value)}
+        >
+          <option value="All">All Courses</option>
+          <option value="React">React</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="Python">Python</option>
+          <option value="Java">Java</option>
+        </select>
+      </div>
+
       <StudentList
-        students={students}
+        students={filteredStudents}
         editId={editId}
         onEdit={handleEdit}
         onDelete={handleDelete}
