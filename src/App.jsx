@@ -81,11 +81,31 @@ function App() {
     resetForm()
   }
 
-  function handleEdit(student) {
-    setEditId(student.id)
-    setFormData({ name: student.name, email: student.email, course: student.course })
-    setError('')
-  }
+  // function handleEdit(student) {
+  //   setEditId(student.id)
+  //   setFormData({ name: student.name, email: student.email, course: student.course })
+  //   setError('')
+  // }
+
+
+
+function handleEdit(student) {
+  setEditId(student.id)
+
+  setFormData({
+    name: student.name,
+    email: student.email,
+    course: student.course,
+  })
+
+  setError('')
+
+  window.history.pushState(
+    {},
+    '',
+    `?id=${student.id}`
+  )
+}
 
   // ---------- DELETE ----------
   // Keep every student except the one with this id.
