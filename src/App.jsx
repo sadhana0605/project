@@ -26,6 +26,16 @@ function loadStudents() {
   }
 }
 
+// function loadStudents() {
+//   try {
+//     const saved = localStorage.getItem('students')
+
+//     return saved ? JSON.parse(saved) : []
+//   } catch {
+//     return []
+//   }
+// }
+
 function App() {
   const [students, setStudents] = useState(loadStudents)
   const [formData, setFormData] = useState(emptyForm)

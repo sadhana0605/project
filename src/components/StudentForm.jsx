@@ -4,7 +4,7 @@ const courses = ['React', 'JavaScript', 'Python', 'Java']
 function StudentForm({ formData, isEditing, error, onChange, onSubmit, onCancel }) {
   return (
     <section className="card">
-      <h2>{isEditing ? 'Edit student' : 'Add a student'}</h2>
+      {/* <h2>{isEditing ? 'Edit student' : 'Add a student'}</h2> */}
 
       <form className="student-form" onSubmit={onSubmit}>
         <label>
