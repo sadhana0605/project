@@ -25,7 +25,12 @@ function StudentList({ students, editId, onEdit, onDelete }) {
                   <td>{index + 1}</td>
                   <td>{student.name}</td>
                   <td>{student.email}</td>
-                  <td>{student.course}</td>
+                  {/* <td>{student.course}</td> */}
+                  <td>
+  <span className={`course-badge ${student.course.toLowerCase()}`}>
+    {student.course}
+  </span>
+</td>
                   <td>
                     <div className="row-buttons">
                       <button className="btn btn-small" onClick={() => onEdit(student)}>

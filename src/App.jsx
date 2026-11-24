@@ -1,21 +1,25 @@
 
 
 
-import { useState, useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import StudentForm from './components/StudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
 import './App.css'
 
-const sampleStudents = [
-  { id: 'sample-1', name: 'Aarav Sharma', email: 'aarav@example.com', course: 'React' },
- 
-]
 
-const emptyForm = { name: '', email: '', course: 'React' }
+
+
+
+const emptyForm = {
+  name: '',
+  email: '',
+  course: 'React',
+}
 
 function loadStudents() {
   try {
     const saved = localStorage.getItem('students')
+
     return saved ? JSON.parse(saved) : sampleStudents
   } catch {
     return sampleStudents
@@ -23,28 +27,35 @@ function loadStudents() {
 }
 
 function App() {
-  
   const [students, setStudents] = useState(loadStudents)
   const [formData, setFormData] = useState(emptyForm)
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
 
-  // NEW  State 
   const [search, setSearch] = useState('')
   const [courseFilter, setCourseFilter] = useState('All')
+  const [sortBy, setSortBy] = useState('name-asc')
 
+  const [currentPage, setCurrentPage] = useState(1)
 
+  const studentsPerPage = 5
+
+  // Save data to localStorage
   useEffect(() => {
     localStorage.setItem('students', JSON.stringify(students))
   }, [students])
 
   function handleChange(event) {
     const { name, value } = event.target
-    setFormData({ ...formData, [name]: value })
+
+    setFormData({
+      ...formData,
+      [name]: value,
+    })
   }
 
   function handleSubmit(event) {
-    event.preventDefault() // stop the page from reloading
+    event.preventDefault()
 
     const name = formData.name.trim()
     const email = formData.email.trim()
@@ -54,10 +65,19 @@ function App() {
       return
     }
 
+    // Duplicate email validation
+    const duplicateEmail = students.some(
+      (student) =>
+        student.email.toLowerCase() === email.toLowerCase() &&
+        student.id !== editId,
+    )
+
+    if (duplicateEmail) {
+      setError('Email is already in use!')
+      return
+    }
+
     if (editId === null) {
-      // ---------- CREATE ----------
-      // Make a new student and add it to the end of the list.
-      // crypto.randomUUID() gives every student a unique id.
       const newStudent = {
         id: crypto.randomUUID(),
         name,
@@ -67,11 +87,14 @@ function App() {
 
       setStudents([...students, newStudent])
     } else {
-      // ---------- UPDATE ----------
-      // Go through the list and replace only the student we are editing.
       const updatedList = students.map((student) =>
         student.id === editId
-          ? { ...student, name, email, course: formData.course }
+          ? {
+              ...student,
+              name,
+              email,
+              course: formData.course,
+            }
           : student,
       )
 
@@ -79,43 +102,53 @@ function App() {
     }
 
     resetForm()
+    setCurrentPage(1)
   }
 
-  // function handleEdit(student) {
-  //   setEditId(student.id)
-  //   setFormData({ name: student.name, email: student.email, course: student.course })
-  //   setError('')
-  // }
+  function handleEdit(student) {
+    setEditId(student.id)
 
+    setFormData({
+      name: student.name,
+      email: student.email,
+      course: student.course,
+    })
 
+    setError('')
 
-function handleEdit(student) {
-  setEditId(student.id)
+    window.history.pushState(
+      {},
+      '',
+      `?id=${student.id}`,
+    )
+  }
 
-  setFormData({
-    name: student.name,
-    email: student.email,
-    course: student.course,
-  })
-
-  setError('')
-
-  window.history.pushState(
-    {},
-    '',
-    `?id=${student.id}`
-  )
-}
-
-  // ---------- DELETE ----------
-  // Keep every student except the one with this id.
   function handleDelete(id) {
-    const confirmed = window.confirm('Are you sure you want to delete this student?')
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this student?',
+    )
+
     if (!confirmed) return
 
-    setStudents(students.filter((student) => student.id !== id))
+    setStudents(
+      students.filter((student) => student.id !== id),
+    )
 
-    if (id === editId) resetForm()
+    if (id === editId) {
+      resetForm()
+    }
+  }
+
+  function handleClearAll() {
+    const confirmed = window.confirm(
+      'Are you sure you want to delete all students?',
+    )
+
+    if (!confirmed) return
+
+    setStudents([])
+    resetForm()
+    setCurrentPage(1)
   }
 
   function resetForm() {
@@ -124,66 +157,287 @@ function handleEdit(student) {
     setError('')
   }
 
-  //  NEW: Filter
+  // Search + Filter
+  const filteredStudents = useMemo(() => {
+    const result = students.filter((student) => {
+      const searchText = search.toLowerCase()
 
-  const filteredStudents = students.filter((student) => {
-    const matchesSearch =
-      student.name.toLowerCase().includes(search.toLowerCase()) ||
-      student.email.toLowerCase().includes(search.toLowerCase())
+      const matchesSearch =
+        student.name.toLowerCase().includes(searchText) ||
+        student.email.toLowerCase().includes(searchText)
 
-    const matchesCourse =
-      courseFilter === 'All' || student.course === courseFilter
+      const matchesCourse =
+        courseFilter === 'All' ||
+        student.course === courseFilter
 
-    return matchesSearch && matchesCourse
-  })
+      return matchesSearch && matchesCourse
+    })
 
-  // ---------- READ ----------
-  // StudentList receives the students and shows them on the page.
+    // Sorting
+    result.sort((a, b) => {
+      if (sortBy === 'name-asc') {
+        return a.name.localeCompare(b.name)
+      }
+
+      if (sortBy === 'name-desc') {
+        return b.name.localeCompare(a.name)
+      }
+
+      if (sortBy === 'course-asc') {
+        return a.course.localeCompare(b.course)
+      }
+
+      return 0
+    })
+
+    return result
+  }, [students, search, courseFilter, sortBy])
+
+  // Pagination
+  const totalPages = Math.ceil(
+    filteredStudents.length / studentsPerPage,
+  )
+
+  const startIndex =
+    (currentPage - 1) * studentsPerPage
+
+  const paginatedStudents = filteredStudents.slice(
+    startIndex,
+    startIndex + studentsPerPage,
+  )
+
+  // Course counts
+  const reactCount = students.filter(
+    (student) => student.course === 'React',
+  ).length
+
+  const javascriptCount = students.filter(
+    (student) => student.course === 'JavaScript',
+  ).length
+
+  const pythonCount = students.filter(
+    (student) => student.course === 'Python',
+  ).length
+
   return (
     <div className="app">
+
+      {/* Header */}
       <header className="app-header">
-        <h1>Student Manager</h1>
-        <p>A beginner React project: Create, Read, Update and Delete students.</p>
+        <div>
+          <h1>🎓 Student Manager</h1>
+
+          <p>
+            A beginner React project: Create, Read,
+            Update and Delete students.
+          </p>
+        </div>
+
+        <button className="theme-button">
+          🌙
+        </button>
       </header>
 
-      <StudentForm
-        formData={formData}
-        isEditing={editId !== null}
-        error={error}
-        onChange={handleChange}
-        onSubmit={handleSubmit}
-        onCancel={resetForm}
-      />
+      {/* Statistics */}
+      <div className="stats-grid">
 
-      {/* NEW: Search and Course Filter */}
+        <div className="stat-card blue">
+          <div className="stat-icon">👥</div>
 
+          <div>
+            <h3>Total Students</h3>
+            <strong>{students.length}</strong>
+          </div>
+        </div>
 
-      <div className="filters">
-        <input
-          type="text"
-          placeholder="Search by name or email"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
+        <div className="stat-card purple">
+          <div className="stat-icon">⚛️</div>
+
+          <div>
+            <h3>React Students</h3>
+            <strong>{reactCount}</strong>
+          </div>
+        </div>
+
+        <div className="stat-card green">
+          <div className="stat-icon">JS</div>
+
+          <div>
+            <h3>JavaScript Students</h3>
+            <strong>{javascriptCount}</strong>
+          </div>
+        </div>
+
+        <div className="stat-card orange">
+          <div className="stat-icon">🐍</div>
+
+          <div>
+            <h3>Python Students</h3>
+            <strong>{pythonCount}</strong>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Form */}
+      <section className="form-card">
+
+        <h2>
+          ➕ {editId ? 'Edit Student' : 'Add Student'}
+        </h2>
+
+        <StudentForm
+          formData={formData}
+          isEditing={editId !== null}
+          error={error}
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+          onCancel={resetForm}
         />
+
+      </section>
+
+      {/* Filters */}
+      <section className="toolbar">
+
+        <div className="search-box">
+          🔍
+
+          <input
+            type="text"
+            placeholder="Search by name or email..."
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value)
+              setCurrentPage(1)
+            }}
+          />
+        </div>
 
         <select
           value={courseFilter}
-          onChange={(event) => setCourseFilter(event.target.value)}
+          onChange={(event) => {
+            setCourseFilter(event.target.value)
+            setCurrentPage(1)
+          }}
         >
           <option value="All">All Courses</option>
           <option value="React">React</option>
-          <option value="JavaScript">JavaScript</option>
+          <option value="JavaScript">
+            JavaScript
+          </option>
           <option value="Python">Python</option>
           <option value="Java">Java</option>
         </select>
-      </div>
 
-      <StudentList
-        students={filteredStudents}
-        editId={editId}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-      />
+        <select
+          value={sortBy}
+          onChange={(event) =>
+            setSortBy(event.target.value)
+          }
+        >
+          <option value="name-asc">
+            Sort: Name A → Z
+          </option>
+
+          <option value="name-desc">
+            Sort: Name Z → A
+          </option>
+
+          <option value="course-asc">
+            Sort: Course
+          </option>
+        </select>
+
+        <button
+          className="clear-button"
+          onClick={handleClearAll}
+        >
+          🗑️ Clear All
+        </button>
+
+      </section>
+
+      {/* Student List */}
+      <section className="list-card">
+
+        {paginatedStudents.length > 0 ? (
+          <StudentList
+            students={paginatedStudents}
+            editId={editId}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+          />
+        ) : (
+          <div className="empty-state">
+            <div>📭</div>
+
+            <h3>No students found</h3>
+
+            <p>
+              Try changing your search or filter.
+            </p>
+          </div>
+        )}
+
+      </section>
+
+      {/* Pagination */}
+      {totalPages > 0 && (
+        <div className="pagination">
+
+          <span>
+            Showing {startIndex + 1} –{' '}
+            {Math.min(
+              startIndex + studentsPerPage,
+              filteredStudents.length,
+            )}{' '}
+            of {filteredStudents.length} students
+          </span>
+
+          <div className="pagination-buttons">
+
+            <button
+              disabled={currentPage === 1}
+              onClick={() =>
+                setCurrentPage(currentPage - 1)
+              }
+            >
+              ← Previous
+            </button>
+
+            {Array.from(
+              { length: totalPages },
+              (_, index) => index + 1,
+            ).map((page) => (
+              <button
+                key={page}
+                className={
+                  currentPage === page
+                    ? 'active-page'
+                    : ''
+                }
+                onClick={() =>
+                  setCurrentPage(page)
+                }
+              >
+                {page}
+              </button>
+            ))}
+
+            <button
+              disabled={currentPage === totalPages}
+              onClick={() =>
+                setCurrentPage(currentPage + 1)
+              }
+            >
+              Next →
+            </button>
+
+          </div>
+        </div>
+      )}
+
     </div>
   )
 }
