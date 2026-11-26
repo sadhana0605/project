@@ -12,7 +12,7 @@ function StudentList({ students, editId, onEdit, onDelete }) {
             <thead>
               <tr>
                 <th>#</th>
-                <th>Name</th>
+                <th>Name</th>1
                 <th>Email</th>
                 <th>Course</th>
                 <th>Actions</th>
@@ -54,4 +54,4 @@ function StudentList({ students, editId, onEdit, onDelete }) {
   )
 }
 
-export default StudentList
+export default StudentListx

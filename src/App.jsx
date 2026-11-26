@@ -7,9 +7,6 @@ import StudentList from './components/StudentList.jsx'
 import './App.css'
 
 
-
-
-
 const emptyForm = {
   name: '',
   email: '',
@@ -20,21 +17,11 @@ function loadStudents() {
   try {
     const saved = localStorage.getItem('students')
 
-    return saved ? JSON.parse(saved) : sampleStudents
+    return saved ? JSON.parse(saved) :[]
   } catch {
-    return sampleStudents
+    return []
   }
 }
-
-// function loadStudents() {
-//   try {
-//     const saved = localStorage.getItem('students')
-
-//     return saved ? JSON.parse(saved) : []
-//   } catch {
-//     return []
-//   }
-// }
 
 function App() {
   const [students, setStudents] = useState(loadStudents)
