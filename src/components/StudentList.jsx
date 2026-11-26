@@ -54,4 +54,4 @@ function StudentList({ students, editId, onEdit, onDelete }) {
   )
 }
 
-export default StudentListx
+export default StudentList
