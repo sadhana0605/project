@@ -465,3 +465,138 @@ button {
   display: flex !important;
   gap: 8px !important;
 }
+
+
+
+
+
+
+
+
+
+
+/* ===== Table extra styles ===== */
+
+.list-card h2 {
+  margin: 0;
+  padding: 18px 16px;
+  font-size: 22px;
+}
+
+.course-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #edf5ff;
+  color: #1465df;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-small {
+  padding: 8px 14px !important;
+  font-size: 14px;
+}
+
+.btn-small:not(.btn-danger) {
+  background: #e8f0ff;
+  color: #1465df;
+}
+
+.table-wrapper tr.editing {
+  background: #fff8e1;
+}
+
+/* ===== Mobile Responsive ===== */
+
+@media (max-width: 700px) {
+  /* Form */
+  .form-card {
+    padding: 20px 16px;
+  }
+
+  .student-form {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .student-form input,
+  .student-form select {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .form-buttons {
+    flex-direction: column !important;
+  }
+
+  .form-buttons .btn {
+    width: 100% !important;
+  }
+
+  /* Search */
+  .search-box {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-box input {
+    min-width: 0;
+  }
+
+  /* Table -> Cards */
+  .table-wrapper {
+    overflow-x: visible !important;
+  }
+
+  .table-wrapper table,
+  .table-wrapper tbody,
+  .table-wrapper tr,
+  .table-wrapper td {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .table-wrapper thead {
+    display: none;
+  }
+
+  .table-wrapper tr {
+    padding: 10px 16px;
+    border-top: 1px solid #d8dfef;
+  }
+
+  .table-wrapper td {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0 !important;
+    border-bottom: none !important;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrapper td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 700;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  /* Edit / Delete buttons */
+  .row-buttons {
+    width: 100%;
+  }
+
+  .row-buttons button {
+    flex: 1;
+    min-height: 40px;
+  }
+
+  /* Pagination */
+  .pagination-buttons {
+    flex-wrap: wrap;
+  }
+}
