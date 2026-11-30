@@ -379,6 +379,9 @@ function App() {
             onEdit={handleEdit}
             onDelete={handleDelete}
             startIndex={startIndex}
+            totalStudents={students.length}
+
+            
           />
         ) : (
           <div className="empty-state">

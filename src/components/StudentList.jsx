@@ -1,9 +1,9 @@
 
 
-function StudentList({ students, editId, onEdit, onDelete , startIndex }) {
+function StudentList({ students, editId, onEdit, onDelete , startIndex ,totalStudents}) {
   return (
     <section className="card">
-      <h2>Students ({students.length})</h2>
+      <h2>Students ({totalStudents})</h2>
 
       {students.length === 0 ? (
         <p className="empty-message">No students yet. Add your first one above.</p>
