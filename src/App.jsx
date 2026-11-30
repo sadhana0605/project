@@ -215,6 +215,10 @@ function App() {
     (student) => student.course === 'Python',
   ).length
 
+  const javaCount = students.filter(
+  (student) => student.course === 'Java',
+).length
+
   return (
     <div className="app">
 
@@ -272,6 +276,17 @@ function App() {
             <strong>{pythonCount}</strong>
           </div>
         </div>
+
+
+
+        <div className="stat-card red">
+      <div className="stat-icon">J</div>
+  <div>
+    <h3>Java Students</h3>
+    <strong>{javaCount}</strong>
+  </div>
+</div>
+
 
       </div>
 

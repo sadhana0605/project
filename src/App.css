@@ -69,13 +69,20 @@ button {
 }
 
 /* Statistics */
-
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 22px;
-
   padding: 28px 30px;
+}
+
+
+.stat-card.red {
+  background: #f5f7fc;
+}
+
+.red .stat-icon {
+  background: #e8ebf0;
 }
 
 .stat-card {
@@ -329,9 +336,10 @@ button {
 
 /* Responsive */
 
-@media (max-width: 1000px) {
+@media (max-width: 700px) {
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    padding: 20px;
   }
 
   .toolbar {
