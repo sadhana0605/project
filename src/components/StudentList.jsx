@@ -1,6 +1,6 @@
 
 
-function StudentList({ students, editId, onEdit, onDelete }) {
+function StudentList({ students, editId, onEdit, onDelete , startIndex }) {
   return (
     <section className="card">
       <h2>Students ({students.length})</h2>
@@ -22,7 +22,7 @@ function StudentList({ students, editId, onEdit, onDelete }) {
             <tbody>
               {students.map((student, index) => (
                 <tr key={student.id} className={student.id === editId ? 'editing' : ''}>
-                  <td data-label="#">{index + 1}</td>
+                  <td data-label="#">{startIndex + index + 1}</td>
                   <td data-label="Name">{student.name}</td>
                   <td data-label="Email">{student.email}</td>
                   <td data-label="Course">

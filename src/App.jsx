@@ -1,6 +1,5 @@
 
 
-
 import { useEffect, useMemo, useState } from 'react'
 import StudentForm from './components/StudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
@@ -364,6 +363,7 @@ function App() {
             editId={editId}
             onEdit={handleEdit}
             onDelete={handleDelete}
+            startIndex={startIndex}
           />
         ) : (
           <div className="empty-state">
