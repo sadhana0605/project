@@ -1,64 +1,93 @@
 
+
 const courses = ['React', 'JavaScript', 'Python', 'Java']
 
-function StudentForm({ formData, isEditing, error, onChange, onSubmit, onCancel }) {
+function StudentForm({
+  formData,
+  isEditing,
+  error,
+  onChange,
+  onSubmit,
+  onCancel,
+}) {
   return (
-    <section className="card">
-      {/* <h2>{isEditing ? 'Edit student' : 'Add a student'}</h2> */}
+    <form className="student-form" onSubmit={onSubmit}>
 
-      <form className="student-form" onSubmit={onSubmit}>
-        <label>
-          Name
-          <input
-            type="text"
-            name="name"
-            placeholder="name"
-            value={formData.name}
-            onChange={onChange}
-            required
-          />
-        </label>
+      {/* Name */}
+      <label>
+        Name
 
-        <label>
-          Email
-          <input
-            type="email"
-            name="email"
-            placeholder="email"
-            value={formData.email}
-            onChange={onChange}
-            required
-          />
-        </label>
+        <input
+          type="text"
+          name="name"
+          placeholder="Enter student name"
+          value={formData.name}
+          onChange={onChange}
+          required
+        />
+      </label>
 
-        <label>
-          Course
-          <select name="course" value={formData.course} onChange={onChange}>
-            {courses.map((course) => (
-              <option key={course} value={course}>
-                {course}
-              </option>
-            ))}
-          </select>
-        </label>
+      {/* Email */}
+      <label>
+        Email
 
-        {/* Show the error message only when there is one */}
-        {error && <p className="form-error">{error}</p>}
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter email address"
+          value={formData.email}
+          onChange={onChange}
+          required
+        />
+      </label>
 
-        <div className="form-buttons">
-          <button type="submit" className="btn btn-primary">
-            {isEditing ? 'Update student' : 'Add student'}
+      {/* Course */}
+      <label>
+        Course
+
+        <select
+          name="course"
+          value={formData.course}
+          onChange={onChange}
+        >
+          {courses.map((course) => (
+            <option key={course} value={course}>
+              {course}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {/* Error */}
+      {error && (
+        <p className="form-error">
+          ⚠️ {error}
+        </p>
+      )}
+
+      {/* Buttons */}
+      <div className="form-buttons">
+
+        <button
+          type="submit"
+          className="btn btn-primary"
+        >
+          {isEditing ? '✏️ Update Student' : '➕ Add Student'}
+        </button>
+
+        {isEditing && (
+          <button
+            type="button"
+            className="btn"
+            onClick={onCancel}
+          >
+            Cancel
           </button>
+        )}
 
-          {}
-          {isEditing && (
-            <button type="button" className="btn" onClick={onCancel}>
-              Cancel
-            </button>
-          )}
-        </div>
-      </form>
-    </section>
+      </div>
+
+    </form>
   )
 }
 

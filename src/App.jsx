@@ -5,7 +5,6 @@ import StudentForm from './components/StudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
 import './App.css'
 
-
 const emptyForm = {
   name: '',
   email: '',
@@ -16,7 +15,7 @@ function loadStudents() {
   try {
     const saved = localStorage.getItem('students')
 
-    return saved ? JSON.parse(saved) :[]
+    return saved ? JSON.parse(saved) : []
   } catch {
     return []
   }
@@ -216,242 +215,354 @@ function App() {
   ).length
 
   const javaCount = students.filter(
-  (student) => student.course === 'Java',
-).length
+    (student) => student.course === 'Java',
+  ).length
 
   return (
-    <div className="app">
+    <div className="dashboard-layout">
 
-      {/* Header */}
-      <header className="app-header">
-        <div>
-          <h1>🎓 Student Manager</h1>
+      {/* Sidebar */}
+      <aside className="sidebar">
+
+        <div className="sidebar-logo">
+          <div className="logo-icon">🎓</div>
+
+          <h2>
+            Student
+            <br />
+            Manager
+          </h2>
+        </div>
+
+        <nav className="sidebar-nav">
+
+          <button className="sidebar-item active">
+            <span>⌂</span>
+            Dashboard
+          </button>
+
+          <button className="sidebar-item">
+            <span>👥</span>
+            Students
+          </button>
+
+          <button className="sidebar-item">
+            <span>⚙️</span>
+            Settings
+          </button>
+
+          <button className="sidebar-item">
+            <span>ⓘ</span>
+            About
+          </button>
+
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-books">
+            📚
+          </div>
 
           <p>
-            A beginner React project: Create, Read,
-            Update and Delete students.
+            Learn • Manage • Grow
           </p>
         </div>
 
-        <button className="theme-button">
-          🌙
-        </button>
-      </header>
+      </aside>
 
-      {/* Statistics */}
-      <div className="stats-grid">
+      {/* Main Content */}
+      <main className="main-content">
 
-        <div className="stat-card blue">
-          <div className="stat-icon">👥</div>
+        {/* Dashboard Header */}
+        <header className="dashboard-header">
 
-          <div>
-            <h3>Total Students</h3>
-            <strong>{students.length}</strong>
+          <div className="header-title">
+
+            <div className="dashboard-title-icon">
+              📊
+            </div>
+
+            <div>
+              <h1>
+                Student Management Dashboard
+              </h1>
+
+              <p>
+                Manage your students easily and efficiently
+              </p>
+            </div>
+
           </div>
-        </div>
 
-        <div className="stat-card purple">
-          <div className="stat-icon">⚛️</div>
+          <div className="header-actions">
 
-          <div>
-            <h3>React Students</h3>
-            <strong>{reactCount}</strong>
+            {/*  */}
+
+            <div className="profile">
+              <div className="profile-avatar">
+                S
+              </div>
+
+              <span>
+                Sadhana
+              </span>
+
+              <span className="profile-arrow">
+                ▼
+              </span>
+            </div>
+
           </div>
-        </div>
 
-        <div className="stat-card green">
-          <div className="stat-icon">JS</div>
+        </header>
 
-          <div>
-            <h3>JavaScript Students</h3>
-            <strong>{javascriptCount}</strong>
+        {/* Statistics */}
+        <section className="stats-grid">
+
+          <div className="stat-card blue">
+            <div className="stat-icon">
+              👥
+            </div>
+
+            <div>
+              <h3>Total Students</h3>
+              <strong>{students.length}</strong>
+            </div>
           </div>
-        </div>
 
-        <div className="stat-card orange">
-          <div className="stat-icon">🐍</div>
+          <div className="stat-card purple">
+            <div className="stat-icon">
+              ⚛️
+            </div>
 
-          <div>
-            <h3>Python Students</h3>
-            <strong>{pythonCount}</strong>
+            <div>
+              <h3>React Students</h3>
+              <strong>{reactCount}</strong>
+            </div>
           </div>
-        </div>
 
+          <div className="stat-card green">
+            <div className="stat-icon">
+              JS
+            </div>
 
+            <div>
+              <h3>JavaScript Students</h3>
+              <strong>{javascriptCount}</strong>
+            </div>
+          </div>
 
-        <div className="stat-card red">
-      <div className="stat-icon">J</div>
-  <div>
-    <h3>Java Students</h3>
-    <strong>{javaCount}</strong>
-  </div>
-</div>
+          <div className="stat-card orange">
+            <div className="stat-icon">
+              🐍
+            </div>
 
+            <div>
+              <h3>Python Students</h3>
+              <strong>{pythonCount}</strong>
+            </div>
+          </div>
 
-      </div>
+          <div className="stat-card red">
+            <div className="stat-icon">
+              J
+            </div>
 
-      {/* Form */}
-      <section className="form-card">
+            <div>
+              <h3>Java Students</h3>
+              <strong>{javaCount}</strong>
+            </div>
+          </div>
 
-        <h2>
-          ➕ {editId ? 'Edit Student' : 'Add Student'}
-        </h2>
+        </section>
 
-        <StudentForm
-          formData={formData}
-          isEditing={editId !== null}
-          error={error}
-          onChange={handleChange}
-          onSubmit={handleSubmit}
-          onCancel={resetForm}
-        />
+        {/* Form */}
+        <section className="form-card">
 
-      </section>
+          <div className="section-title">
 
-      {/* Filters */}
-      <section className="toolbar">
+            <h2>
+              {editId
+                ? '✏️ Edit Student'
+                : '➕ Add Student'}
+            </h2>
 
-        <div className="search-box">
-          🔍
+          </div>
 
-          <input
-            type="text"
-            placeholder="Search by name or email..."
-            value={search}
+          <StudentForm
+            formData={formData}
+            isEditing={editId !== null}
+            error={error}
+            onChange={handleChange}
+            onSubmit={handleSubmit}
+            onCancel={resetForm}
+          />
+
+        </section>
+
+        {/* Filters */}
+        <section className="toolbar">
+
+          <div className="search-box">
+
+            <span>🔍</span>
+
+            <input
+              type="text"
+              placeholder="Search by name or email..."
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value)
+                setCurrentPage(1)
+              }}
+            />
+
+          </div>
+
+          <select
+            value={courseFilter}
             onChange={(event) => {
-              setSearch(event.target.value)
+              setCourseFilter(event.target.value)
               setCurrentPage(1)
             }}
-          />
-        </div>
+          >
+            <option value="All">
+              All Courses
+            </option>
 
-        <select
-          value={courseFilter}
-          onChange={(event) => {
-            setCourseFilter(event.target.value)
-            setCurrentPage(1)
-          }}
-        >
-          <option value="All">All Courses</option>
-          <option value="React">React</option>
-          <option value="JavaScript">
-            JavaScript
-          </option>
-          <option value="Python">Python</option>
-          <option value="Java">Java</option>
-        </select>
+            <option value="React">
+              React
+            </option>
 
-        <select
-          value={sortBy}
-          onChange={(event) =>
-            setSortBy(event.target.value)
-          }
-        >
-          <option value="name-asc">
-            Sort: Name A → Z
-          </option>
+            <option value="JavaScript">
+              JavaScript
+            </option>
 
-          <option value="name-desc">
-            Sort: Name Z → A
-          </option>
+            <option value="Python">
+              Python
+            </option>
 
-          <option value="course-asc">
-            Sort: Course
-          </option>
-        </select>
+            <option value="Java">
+              Java
+            </option>
+          </select>
 
-        <button
-          className="clear-button"
-          onClick={handleClearAll}
-        >
-          🗑️ Clear All
-        </button>
+          <select
+            value={sortBy}
+            onChange={(event) =>
+              setSortBy(event.target.value)
+            }
+          >
+            <option value="name-asc">
+              Sort: Name A → Z
+            </option>
 
-      </section>
+            <option value="name-desc">
+              Sort: Name Z → A
+            </option>
 
-      {/* Student List */}
-      <section className="list-card">
+            <option value="course-asc">
+              Sort: Course
+            </option>
+          </select>
 
-        {paginatedStudents.length > 0 ? (
-          <StudentList
-            students={paginatedStudents}
-            editId={editId}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
-            startIndex={startIndex}
-            totalStudents={students.length}
+          <button
+            className="clear-button"
+            onClick={handleClearAll}
+          >
+            🗑️ Clear All
+          </button>
 
-            
-          />
-        ) : (
-          <div className="empty-state">
-            <div>📭</div>
+        </section>
 
-            <h3>No students found</h3>
+        {/* Student List */}
+        <section className="list-card">
 
-            <p>
-              Try changing your search or filter.
-            </p>
+          {paginatedStudents.length > 0 ? (
+            <StudentList
+              students={paginatedStudents}
+              editId={editId}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+              startIndex={startIndex}
+              totalStudents={students.length}
+            />
+          ) : (
+            <div className="empty-state">
+
+              <div>📭</div>
+
+              <h3>
+                No students found
+              </h3>
+
+              <p>
+                Try changing your search or filter.
+              </p>
+
+            </div>
+          )}
+
+        </section>
+
+        {/* Pagination */}
+        {totalPages > 0 && (
+          <div className="pagination">
+
+            <span>
+              Showing {startIndex + 1} –{' '}
+              {Math.min(
+                startIndex + studentsPerPage,
+                filteredStudents.length,
+              )}{' '}
+              of {filteredStudents.length} students
+            </span>
+
+            <div className="pagination-buttons">
+
+              <button
+                disabled={currentPage === 1}
+                onClick={() =>
+                  setCurrentPage(currentPage - 1)
+                }
+              >
+                ← Previous
+              </button>
+
+              {Array.from(
+                { length: totalPages },
+                (_, index) => index + 1,
+              ).map((page) => (
+                <button
+                  key={page}
+                  className={
+                    currentPage === page
+                      ? 'active-page'
+                      : ''
+                  }
+                  onClick={() =>
+                    setCurrentPage(page)
+                  }
+                >
+                  {page}
+                </button>
+              ))}
+
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() =>
+                  setCurrentPage(currentPage + 1)
+                }
+              >
+                Next →
+              </button>
+
+            </div>
+
           </div>
         )}
 
-      </section>
-
-      {/* Pagination */}
-      {totalPages > 0 && (
-        <div className="pagination">
-
-          <span>
-            Showing {startIndex + 1} –{' '}
-            {Math.min(
-              startIndex + studentsPerPage,
-              filteredStudents.length,
-            )}{' '}
-            of {filteredStudents.length} students
-          </span>
-
-          <div className="pagination-buttons">
-
-            <button
-              disabled={currentPage === 1}
-              onClick={() =>
-                setCurrentPage(currentPage - 1)
-              }
-            >
-              ← Previous
-            </button>
-
-            {Array.from(
-              { length: totalPages },
-              (_, index) => index + 1,
-            ).map((page) => (
-              <button
-                key={page}
-                className={
-                  currentPage === page
-                    ? 'active-page'
-                    : ''
-                }
-                onClick={() =>
-                  setCurrentPage(page)
-                }
-              >
-                {page}
-              </button>
-            ))}
-
-            <button
-              disabled={currentPage === totalPages}
-              onClick={() =>
-                setCurrentPage(currentPage + 1)
-              }
-            >
-              Next →
-            </button>
-
-          </div>
-        </div>
-      )}
+      </main>
 
     </div>
   )
