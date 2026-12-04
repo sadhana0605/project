@@ -27,6 +27,7 @@ function App() {
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
 
+
   const [search, setSearch] = useState('')
   const [courseFilter, setCourseFilter] = useState('All')
   const [sortBy, setSortBy] = useState('name-asc')
@@ -34,6 +35,21 @@ function App() {
   const [currentPage, setCurrentPage] = useState(1)
 
   const studentsPerPage = 5
+
+  //remove query parameter from URL when the page loads
+useEffect(() => {
+  const url = new URL(window.location.href)
+
+  if (url.searchParams.has('id')) {
+    url.searchParams.delete('id')
+
+    window.history.replaceState(
+      {},
+      '',
+      url.pathname + url.search + url.hash
+    )
+  }
+}, [])
 
   // Save data to localStorage
   useEffect(() => {
