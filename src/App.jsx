@@ -11,18 +11,35 @@ const emptyForm = {
   course: 'React',
 }
 
-function loadStudents() {
-  try {
-    const saved = localStorage.getItem('students')
 
-    return saved ? JSON.parse(saved) : []
+
+
+function saveStudents(students) {
+  const studentData = JSON.stringify(students)
+
+  localStorage.setItem('students', studentData)
+}
+
+function getStudents() {
+  const studentData = localStorage.getItem('students')
+
+  if (!studentData) {
+    return []
+  }
+
+  try {
+    return JSON.parse(studentData)
   } catch {
     return []
   }
 }
 
+
+
 function App() {
-  const [students, setStudents] = useState(loadStudents)
+  
+
+  const [students, setStudents] = useState(getStudents)
   const [formData, setFormData] = useState(emptyForm)
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
@@ -35,10 +52,14 @@ function App() {
 
   const studentsPerPage = 5
 
-  // Save data to localStorage
-  useEffect(() => {
-    localStorage.setItem('students', JSON.stringify(students))
-  }, [students])
+
+
+
+useEffect(() => {
+  saveStudents(students)
+}, [students])
+
+
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -383,8 +404,8 @@ function App() {
 
             <h2>
               {editId
-                ? '✏️ Edit Student'
-                : '➕ Add Student'}
+                ? ' Edit Student'
+                : 'Add Student'}
             </h2>
 
           </div>
