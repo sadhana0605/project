@@ -1,5 +1,3 @@
-
-
 import { useEffect, useMemo, useState } from 'react'
 import StudentForm from './components/StudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
@@ -11,15 +9,14 @@ const emptyForm = {
   course: 'React',
 }
 
-
-
-
+// Save student data to localStorage
 function saveStudents(students) {
   const studentData = JSON.stringify(students)
 
   localStorage.setItem('students', studentData)
 }
 
+// Get student data from localStorage
 function getStudents() {
   const studentData = localStorage.getItem('students')
 
@@ -34,11 +31,7 @@ function getStudents() {
   }
 }
 
-
-
 function App() {
-  
-
   const [students, setStudents] = useState(getStudents)
   const [formData, setFormData] = useState(emptyForm)
   const [editId, setEditId] = useState(null)
@@ -52,14 +45,25 @@ function App() {
 
   const studentsPerPage = 5
 
+  // Remove query parameter from URL when the page loads
+  useEffect(() => {
+    const url = new URL(window.location.href)
 
+    if (url.searchParams.has('id')) {
+      url.searchParams.delete('id')
 
+      window.history.replaceState(
+        {},
+        '',
+        url.pathname + url.search + url.hash,
+      )
+    }
+  }, [])
 
-useEffect(() => {
-  saveStudents(students)
-}, [students])
-
-
+  // Save student data to localStorage
+  useEffect(() => {
+    saveStudents(students)
+  }, [students])
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -317,8 +321,6 @@ useEffect(() => {
 
           <div className="header-actions">
 
-            {/*  */}
-
             <div className="profile">
               <div className="profile-avatar">
                 S
@@ -401,13 +403,11 @@ useEffect(() => {
         <section className="form-card">
 
           <div className="section-title">
-
             <h2>
               {editId
                 ? ' Edit Student'
                 : 'Add Student'}
             </h2>
-
           </div>
 
           <StudentForm
