@@ -1,5 +1,3 @@
-
-
 import { useEffect, useMemo, useState } from 'react'
 import StudentForm from './components/StudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
@@ -11,12 +9,17 @@ const emptyForm = {
   course: 'React',
 }
 
+<<<<<<< HEAD 
+=======
+// Save student data to localStorage
+>>>>>>> f4aa740c671416ac71f7bf022aeae20b24666ab5
 function saveStudents(students) {
   const studentData = JSON.stringify(students)
 
   localStorage.setItem('students', studentData)
 }
 
+<<<<<<< HEAD
 let initialStudents = []
 
 const savedStudents = localStorage.getItem('students')
@@ -24,6 +27,18 @@ const savedStudents = localStorage.getItem('students')
 if (savedStudents) {
   try {
     initialStudents = JSON.parse(savedStudents)
+=======
+// Get student data from localStorage
+function getStudents() {
+  const studentData = localStorage.getItem('students')
+
+  if (!studentData) {
+    return []
+  }
+
+  try {
+    return JSON.parse(studentData)
+>>>>>>> f4aa740c671416ac71f7bf022aeae20b24666ab5
   } catch {
     initialStudents = []
   }
@@ -31,11 +46,14 @@ if (savedStudents) {
 
 
 function App() {
+<<<<<<< HEAD
   const [students, setStudents] = useState(initialStudents)
+=======
+  const [students, setStudents] = useState(getStudents)
+>>>>>>> f4aa740c671416ac71f7bf022aeae20b24666ab5
   const [formData, setFormData] = useState(emptyForm)
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
-
 
   const [search, setSearch] = useState('')
   const [courseFilter, setCourseFilter] = useState('All')
@@ -45,26 +63,31 @@ function App() {
 
   const studentsPerPage = 5
 
-  //remove query parameter from URL when the page loads
-useEffect(() => {
-  const url = new URL(window.location.href)
-
-  if (url.searchParams.has('id')) {
-    url.searchParams.delete('id')
-
-    window.history.replaceState(
-      {},
-      '',
-      url.pathname + url.search + url.hash
-    )
-  }
-}, [])
-
-  // Save data to localStorage
+  // Remove query parameter from URL when the page loads
   useEffect(() => {
+<<<<<<< HEAD
   saveStudents(students)
 }, [students])
    
+=======
+    const url = new URL(window.location.href)
+
+    if (url.searchParams.has('id')) {
+      url.searchParams.delete('id')
+
+      window.history.replaceState(
+        {},
+        '',
+        url.pathname + url.search + url.hash,
+      )
+    }
+  }, [])
+
+  // Save student data to localStorage
+  useEffect(() => {
+    saveStudents(students)
+  }, [students])
+>>>>>>> f4aa740c671416ac71f7bf022aeae20b24666ab5
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -322,8 +345,6 @@ useEffect(() => {
 
           <div className="header-actions">
 
-            {/*  */}
-
             <div className="profile">
               <div className="profile-avatar">
                 S
@@ -406,13 +427,11 @@ useEffect(() => {
         <section className="form-card">
 
           <div className="section-title">
-
             <h2>
               {editId
-                ? '✏️ Edit Student'
-                : '➕ Add Student'}
+                ? ' Edit Student'
+                : 'Add Student'}
             </h2>
-
           </div>
 
           <StudentForm
