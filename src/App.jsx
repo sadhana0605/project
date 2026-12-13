@@ -11,18 +11,27 @@ const emptyForm = {
   course: 'React',
 }
 
-function loadStudents() {
-  try {
-    const saved = localStorage.getItem('students')
+function saveStudents(students) {
+  const studentData = JSON.stringify(students)
 
-    return saved ? JSON.parse(saved) : []
+  localStorage.setItem('students', studentData)
+}
+
+let initialStudents = []
+
+const savedStudents = localStorage.getItem('students')
+
+if (savedStudents) {
+  try {
+    initialStudents = JSON.parse(savedStudents)
   } catch {
-    return []
+    initialStudents = []
   }
 }
 
+
 function App() {
-  const [students, setStudents] = useState(loadStudents)
+  const [students, setStudents] = useState(initialStudents)
   const [formData, setFormData] = useState(emptyForm)
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
@@ -53,8 +62,9 @@ useEffect(() => {
 
   // Save data to localStorage
   useEffect(() => {
-    localStorage.setItem('students', JSON.stringify(students))
-  }, [students])
+  saveStudents(students)
+}, [students])
+   
 
   function handleChange(event) {
     const { name, value } = event.target
