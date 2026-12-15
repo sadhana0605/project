@@ -9,48 +9,34 @@ const emptyForm = {
   course: 'React',
 }
 
-<<<<<<< HEAD 
-=======
 // Save student data to localStorage
->>>>>>> f4aa740c671416ac71f7bf022aeae20b24666ab5
 function saveStudents(students) {
   const studentData = JSON.stringify(students)
 
   localStorage.setItem('students', studentData)
 }
 
-<<<<<<< HEAD
+// Get student data from localStorage
+
+
+
 let initialStudents = []
 
 const savedStudents = localStorage.getItem('students')
 
 if (savedStudents) {
-  try {
+  
     initialStudents = JSON.parse(savedStudents)
-=======
-// Get student data from localStorage
-function getStudents() {
-  const studentData = localStorage.getItem('students')
-
-  if (!studentData) {
-    return []
-  }
-
-  try {
-    return JSON.parse(studentData)
->>>>>>> f4aa740c671416ac71f7bf022aeae20b24666ab5
-  } catch {
-    initialStudents = []
-  }
+ 
+    // initialStudents = []
+  
 }
 
+  
 
 function App() {
-<<<<<<< HEAD
+  // const [students, setStudents] = useState(getStudents)
   const [students, setStudents] = useState(initialStudents)
-=======
-  const [students, setStudents] = useState(getStudents)
->>>>>>> f4aa740c671416ac71f7bf022aeae20b24666ab5
   const [formData, setFormData] = useState(emptyForm)
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
@@ -65,11 +51,6 @@ function App() {
 
   // Remove query parameter from URL when the page loads
   useEffect(() => {
-<<<<<<< HEAD
-  saveStudents(students)
-}, [students])
-   
-=======
     const url = new URL(window.location.href)
 
     if (url.searchParams.has('id')) {
@@ -84,10 +65,10 @@ function App() {
   }, [])
 
   // Save student data to localStorage
-  useEffect(() => {
-    saveStudents(students)
-  }, [students])
->>>>>>> f4aa740c671416ac71f7bf022aeae20b24666ab5
+  
+useEffect(() => {
+  saveStudents(students)
+}, [students])
 
   function handleChange(event) {
     const { name, value } = event.target
