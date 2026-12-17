@@ -81,12 +81,23 @@ useEffect(() => {
 function handleLogin(event) {
   event.preventDefault()
 
+
   if (!email || !password) {
     alert('Please enter email and password')
     return
   }
 
   setIsLoggedIn(true)
+
+  const fixedEmail = 'garudsadhana06@gmail.com'
+  const fixedPassword = 'sadhana06'
+
+  if (email === fixedEmail && password === fixedPassword) {
+    setIsLoggedIn(true)
+  } else {
+    alert('Invalid email or password')
+  }
+
 }
 
   function handleChange(event) {
