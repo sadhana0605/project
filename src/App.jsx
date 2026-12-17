@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from 'react'
 import StudentForm from './components/StudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
@@ -8,7 +7,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 const emptyForm = {
   name: '',
   email: '',
-  course: '',
+  course: 'React',
 }
 
 // Save student data to localStorage
@@ -19,25 +18,19 @@ function saveStudents(students) {
 }
 
 // Get student data from localStorage
-
-
-
 let initialStudents = []
 
 const savedStudents = localStorage.getItem('students')
 
 if (savedStudents) {
-  
+  try {
     initialStudents = JSON.parse(savedStudents)
- 
-    // initialStudents = []
-  
+  } catch {
+    initialStudents = []
+  }
 }
 
-  
-
 function App() {
-  // const [students, setStudents] = useState(getStudents)
   const [students, setStudents] = useState(initialStudents)
   const [formData, setFormData] = useState(emptyForm)
   const [editId, setEditId] = useState(null)
@@ -50,9 +43,9 @@ function App() {
   const [currentPage, setCurrentPage] = useState(1)
 
   const [email, setEmail] = useState('')
-const [password, setPassword] = useState('')
-const [showPassword, setShowPassword] = useState(false)
-const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
 
   const studentsPerPage = 5
 
@@ -72,22 +65,24 @@ const [isLoggedIn, setIsLoggedIn] = useState(false)
   }, [])
 
   // Save student data to localStorage
-  
-useEffect(() => {
-  saveStudents(students)
-}, [students])
+  useEffect(() => {
+    saveStudents(students)
+  }, [students])
 
+  // Login
+  function handleLogin(event) {
+    event.preventDefault()
 
-function handleLogin(event) {
-  event.preventDefault()
+    const fixedEmail = 'garudsadhana06@gmail.com'
+    const fixedPassword = 'sadhana06'
 
-  if (!email || !password) {
-    alert('Please enter email and password')
-    return
+    if (email === fixedEmail && password === fixedPassword) {
+      setIsLoggedIn(true)
+    } else {
+      setIsLoggedIn(false)
+      alert('Invalid email or password')
+    }
   }
-
-  setIsLoggedIn(true)
-}
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -267,67 +262,80 @@ function handleLogin(event) {
     (student) => student.course === 'Java',
   ).length
 
+  // Login Page
+  if (!isLoggedIn) {
+    return (
+      <div className="container d-flex justify-content-center align-items-center min-vh-100">
+        <div
+          className="card shadow p-4"
+          style={{ width: '400px' }}
+        >
+          <h2 className="text-center mb-4">
+            Student Manager Login
+          </h2>
 
+          <form onSubmit={handleLogin}>
+            <div className="mb-3">
+              <label className="form-label">
+                Email Address
+              </label>
 
-if (!isLoggedIn) {
-  return (
-    <div className="container d-flex justify-content-center align-items-center min-vh-100">
-      <div className="card shadow p-4" style={{ width: '400px' }}>
+              <input
+                type="email"
+                className="form-control"
+                placeholder="Enter Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
 
-        <h2 className="text-center mb-4">Student Manager Login</h2>
+            <div className="mb-3">
+              <label className="form-label">
+                Password
+              </label>
 
-        <form onSubmit={handleLogin}>
+              <input
+                type={
+                  showPassword ? 'text' : 'password'
+                }
+                className="form-control"
+                placeholder="Enter Password"
+                value={password}
+                onChange={(e) =>
+                  setPassword(e.target.value)
+                }
+              />
+            </div>
 
-          <div className="mb-3">
-            <label className="form-label">Email Address</label>
-            <input
-              type="email"
-              className="form-control"
-              placeholder="Enter Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
+            <div className="form-check mb-3">
+              <input
+                type="checkbox"
+                className="form-check-input"
+                checked={showPassword}
+                onChange={() =>
+                  setShowPassword(!showPassword)
+                }
+              />
 
-          <div className="mb-3">
-            <label className="form-label">Password</label>
-            <input
-              type={showPassword ? 'text' : 'password'}
-              className="form-control"
-              placeholder="Enter Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
+              <label className="form-check-label">
+                Show Password
+              </label>
+            </div>
 
-          <div className="form-check mb-3">
-            <input
-              type="checkbox"
-              className="form-check-input"
-              checked={showPassword}
-              onChange={() => setShowPassword(!showPassword)}
-            />
-            <label className="form-check-label">
-              Show Password
-            </label>
-          </div>
-
-          <button type="submit" className="btn btn-primary w-100">
-            Login
-          </button>
-
-        </form>
+            <button
+              type="submit"
+              className="btn btn-primary w-100"
+            >
+              Login
+            </button>
+          </form>
+        </div>
       </div>
-    </div>
-  )
-}
+    )
+  }
 
-
-
-
+  // Dashboard
   return (
-
-    
     <div className="dashboard-layout">
 
       {/* Sidebar */}
@@ -405,20 +413,21 @@ if (!isLoggedIn) {
 
           <div className="header-actions">
 
-  <div className="profile">
-   
+            <div className="profile">
+            </div>
 
-    
-  </div>
+            <button
+              className="btn btn-danger btn-sm ms-3"
+              onClick={() => {
+                setIsLoggedIn(false)
+                setEmail('')
+                setPassword('')
+              }}
+            >
+              Logout
+            </button>
 
-  <button
-    className="btn btn-danger btn-sm ms-3"
-    onClick={() => setIsLoggedIn(false)}
-  >
-    Logout
-  </button>
-
-</div>
+          </div>
 
         </header>
 
@@ -426,6 +435,7 @@ if (!isLoggedIn) {
         <section className="stats-grid">
 
           <div className="stat-card blue">
+
             <div className="stat-icon">
               👥
             </div>
@@ -434,9 +444,11 @@ if (!isLoggedIn) {
               <h3>Total Students</h3>
               <strong>{students.length}</strong>
             </div>
+
           </div>
 
           <div className="stat-card purple">
+
             <div className="stat-icon">
               ⚛️
             </div>
@@ -445,9 +457,11 @@ if (!isLoggedIn) {
               <h3>React Students</h3>
               <strong>{reactCount}</strong>
             </div>
+
           </div>
 
           <div className="stat-card green">
+
             <div className="stat-icon">
               JS
             </div>
@@ -456,9 +470,11 @@ if (!isLoggedIn) {
               <h3>JavaScript Students</h3>
               <strong>{javascriptCount}</strong>
             </div>
+
           </div>
 
           <div className="stat-card orange">
+
             <div className="stat-icon">
               🐍
             </div>
@@ -467,9 +483,11 @@ if (!isLoggedIn) {
               <h3>Python Students</h3>
               <strong>{pythonCount}</strong>
             </div>
+
           </div>
 
           <div className="stat-card red">
+
             <div className="stat-icon">
               J
             </div>
@@ -478,6 +496,7 @@ if (!isLoggedIn) {
               <h3>Java Students</h3>
               <strong>{javaCount}</strong>
             </div>
+
           </div>
 
         </section>
