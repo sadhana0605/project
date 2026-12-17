@@ -9,7 +9,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 const emptyForm = {
   name: '',
   email: '',
-  course: '',
+  course: 'React',
 }
 
 // Save student data to localStorage
